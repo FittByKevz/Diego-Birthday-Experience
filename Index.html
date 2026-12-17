@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08172D">
+
+    <title>Happy Birthday, Diego!</title>
+
+    <meta name="description" content="A little birthday adventure made especially for Diego.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <a href="#home" class="brand">✦ A LITTLE CELEBRATION</a>
+
+        <button id="musicToggle" class="music-toggle">
+            ♫ <span>Play our song</span>
+        </button>
+    </header>
+
+
+    <!-- HOME -->
+    <main>
+
+        <section id="home" class="hero">
+
+            <div class="hero-art">
+                <div class="mountain mountain-back"></div>
+                <div class="mountain mountain-front"></div>
+
+                <div class="cross">✝</div>
+
+                <div class="gift">
+                    <span>✦</span>
+                </div>
+            </div>
+
+            <p class="eyebrow">A SPECIAL DAY · DECEMBER 17</p>
+
+            <h1>
+                Happy Birthday,
+                <br>
+                <span>Diego!</span>
+            </h1>
+
+            <p class="lead">
+                A little adventure made just for you.
+            </p>
+
+            <button class="primary" id="beginBtn">
+                LET'S BEGIN →
+            </button>
+
+            <p class="signature">
+                Made with friendship by Kevin · Mexico 🇲🇽
+            </p>
+
+            <div class="scroll-hint">
+                SCROLL TO EXPLORE ↓
+            </div>
+
+        </section>
+
+
+        <!-- BIRTHDAY LETTER -->
+        <section id="letter" class="section content-section">
+
+            <p class="eyebrow">A NOTE FROM A FRIEND</p>
+
+            <h2>A Little Letter</h2>
+
+            <div class="letter-card">
+
+                <div class="envelope-mark">✉</div>
+
+                <p>Hey Diego,</p>
+
+                <p>
+                    Happy Birthday! Even though we're miles apart,
+                    I'm glad our paths crossed.
+                </p>
+
+                <p>
+                    I hope this new chapter of your life brings you
+                    laughter, good memories, courage, and countless
+                    reasons to smile.
+                </p>
+
+                <p>
+                    Thank you for being my friend. I hope today
+                    reminds you that you're appreciated.
+                </p>
+
+                <p>
+                    May God guide your steps and fill your year
+                    with peace and blessings.
+                </p>
+
+                <p class="signoff">
+                    Your friend,
+                    <br>
+                    <strong>Kevin</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAITH AND BLESSINGS -->
+        <section id="blessing" class="section content-section blessing">
+
+            <p class="eyebrow">A PRAYER FOR YOUR NEW YEAR</p>
+
+            <h2>Faith & Blessings</h2>
+
+            <div class="verse-card">
+
+                <div class="verse-cross">✝</div>
+
+                <blockquote>
+                    "The LORD bless you, and keep you:
+                    The LORD make his face shine upon you,
+                    and be gracious to you:
+                    The LORD lift up his countenance upon you,
+                    and give you peace."
+                </blockquote>
+
+                <p>NUMBERS 6:24–26</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MINI GAMES -->
+        <section id="games" class="section content-section">
+
+            <p class="eyebrow">A LITTLE FRIENDLY CHALLENGE</p>
+
+            <h2>Let's Play!</h2>
+
+            <div class="game-grid">
+
+                <article class="game-card">
+
+                    <div class="game-icon">🧩</div>
+
+                    <p class="eyebrow">GAME 01</p>
+
+                    <h3>Magic Puzzle</h3>
+
+                    <p>
+                        Put the pieces in the right order
+                        to reveal a birthday message.
+                    </p>
+
+                    <button class="secondary" id="openPuzzle">
+                        Play Puzzle
+                    </button>
+
+                </article>
+
+
+                <article class="game-card">
+
+                    <div class="game-icon">🐍</div>
+
+                    <p class="eyebrow">GAME 02</p>
+
+                    <h3>Snake Adventure</h3>
+
+                    <p>
+                        Collect the stars. Don't worry:
+                        win or lose, there's a birthday
+                        message waiting.
+                    </p>
+
+                    <button class="secondary" id="openSnake">
+                        Play Snake
+                    </button>
+
+                </article>
+
+            </div>
+
+
+            <!-- PUZZLE GAME -->
+            <div id="puzzlePanel" class="play-panel hidden">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">MAGIC PUZZLE</p>
+                        <h3>Arrange the numbers</h3>
+                    </div>
+
+                    <button class="close-panel"
+                        data-close="puzzlePanel">×</button>
+
+                </div>
+
+                <p class="muted">
+                    Tap two tiles to swap them.
+                    Put 1–8 in order and leave the star
+                    in the last spot.
+                </p>
+
+                <div id="puzzleBoard" class="puzzle-board"></div>
+
+                <p id="puzzleStatus" class="game-status">
+                    Moves: 0
+                </p>
+
+                <button class="secondary" id="shufflePuzzle">
+                    Shuffle Again
+                </button>
+
+                <div id="puzzleReward" class="reward hidden">
+                    You did it! Every little piece helps
+                    make something beautiful.
+                    Happy Birthday, Diego! ✨
+                </div>
+
+            </div>
+
+
+            <!-- SNAKE GAME -->
+            <div id="snakePanel" class="play-panel hidden">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">SNAKE ADVENTURE</p>
+                        <h3>Collect the Stars</h3>
+                    </div>
+
+                    <button class="close-panel"
+                        data-close="snakePanel">×</button>
+
+                </div>
+
+                <p class="muted">
+                    Use arrow keys or the buttons.
+                    Collect stars and avoid the walls.
+                </p>
+
+                <canvas id="snakeCanvas"
+                    width="360"
+                    height="360">
+                </canvas>
+
+                <div class="snake-controls">
+
+                    <button data-dir="up">↑</button>
+
+                    <div>
+                        <button data-dir="left">←</button>
+                        <button data-dir="down">↓</button>
+                        <button data-dir="right">→</button>
+                    </div>
+
+                </div>
+
+                <p id="snakeStatus" class="game-status">
+                    Score: 0
+                </p>
+
+                <button class="secondary" id="startSnake">
+                    Start / Play Again
+                </button>
+
+                <div id="snakeReward" class="reward hidden">
+                    Game over? No worries. You still win today!
+                    May God bless your new year with happiness,
+                    strength, and peace.
+
+                    Happy Birthday! 💙
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ROBLOX PODCAST -->
+        <section id="podcast" class="section content-section podcast">
+
+            <p class="eyebrow">WHERE THE STORY BEGAN</p>
+
+            <h2>One Unexpected Hello</h2>
+
+            <div class="podcast-card">
+
+                <div class="mic">🎙️</div>
+
+                <div>
+
+                    <h3>
+                        From a Roblox podcast
+                        to a real friendship.
+                    </h3>
+
+                    <p>
+                        Funny how one conversation in a little
+                        corner of the internet can turn into
+                        a friendship worth celebrating.
+                    </p>
+
+                    <p>
+                        Here's to that unexpected beginning
+                        and to many more good memories.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DEDICATED SONG -->
+        <section id="song" class="section content-section">
+
+            <p class="eyebrow">A SONG FOR YOU</p>
+
+            <h2>Jagandero</h2>
+
+            <p class="muted">
+                Milo J & Mon Laferte
+            </p>
+
+            <div class="song-card">
+
+                <div class="record">♫</div>
+
+                <div>
+
+                    <strong>
+                        Some songs say what words cannot.
+                    </strong>
+
+                    <p class="muted">
+                        This one is dedicated to you, Diego.
+                    </p>
+
+                    <a
+                        class="song-link"
+                        href="https://youtu.be/oWtQvF0WRYM"
+                        target="_blank"
+                        rel="noopener">
+
+                        Listen on YouTube ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECRET SURPRISE -->
+        <section id="surprise" class="section content-section final-section">
+
+            <p class="eyebrow">A LITTLE SOMETHING WAITING FOR YOU</p>
+
+            <h2>The Secret Surprise</h2>
+
+            <p class="muted">
+                Play both games to unlock this little gift.
+                Snake counts even if you lose.
+            </p>
+
+            <div class="lock-card">
+
+                <div id="lockIcon" class="lock-icon">🔒</div>
+
+                <h3 id="lockTitle">
+                    A Surprise Is Waiting
+                </h3>
+
+                <p id="lockText">
+                    Complete the puzzle and play one round of Snake.
+                </p>
+
+                <button id="unlockBtn" class="primary" disabled>
+                    Open Your Gift
+                </button>
+
+                <div id="finalMessage" class="final-message hidden">
+
+                    <div class="gift-open">🎁 ✨</div>
+
+                    <h3>Happy Birthday, Diego!</h3>
+
+                    <p>
+                        I'm glad we met, and I'm grateful
+                        to call you my friend.
+                    </p>
+
+                    <p>
+                        May God bless you today and in every
+                        step ahead. Keep being you.
+                    </p>
+
+                    <p class="signoff">
+                        With friendship,
+                        <br>
+                        <strong>Kevin</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        MADE WITH CARE BY KEVIN
+        <br>
+        FROM MEXICO WITH FRIENDSHIP ✦
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
