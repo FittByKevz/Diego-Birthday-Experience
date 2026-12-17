@@ -1,0 +1,757 @@
+
+/* =========================================
+   DIEGO'S BIRTHDAY EXPERIENCE
+   Visual identity: Midnight Blue & Gold
+   Created by Kevin
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --navy: #071326;
+    --blue: #102b4b;
+    --blue-light: #1c3b5c;
+    --gold: #d8bd7d;
+    --gold-light: #f4e3b5;
+    --ivory: #f4edda;
+    --muted: #a9b8cb;
+    --border: rgba(216, 189, 125, 0.25);
+}
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #17365a 0%, #091a32 45%, #050d1a 100%);
+    color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BACKGROUND */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0.75;
+
+    background-image:
+        radial-gradient(2px 2px at 12% 18%, #ffffff 50%, transparent 60%),
+        radial-gradient(1px 1px at 73% 12%, #ffffff 50%, transparent 60%),
+        radial-gradient(2px 2px at 87% 38%, #e8d49a 50%, transparent 60%),
+        radial-gradient(1px 1px at 32% 58%, #ffffff 50%, transparent 60%),
+        radial-gradient(1px 1px at 58% 75%, #ffffff 50%, transparent 60%);
+
+    background-size: 370px 290px;
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+.moon {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    top: 13%;
+    right: 12%;
+    border-radius: 50%;
+    background: #f5e8c5;
+    box-shadow:
+        0 0 45px #e9d49b77,
+        0 0 110px #c8d9ef33;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.75;
+    }
+
+    to {
+        opacity: 0.35;
+    }
+}
+
+/* HEADER */
+
+.topbar {
+    height: 72px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+}
+
+.music-toggle {
+    padding: 11px 16px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+
+    background: #ffffff0b;
+    color: var(--ivory);
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 690px;
+    padding: 65px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero > *:not(.hero-art) {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.23em;
+}
+
+.hero h1 {
+    margin: 10px 0;
+
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    line-height: 1.02;
+
+    color: #fff8e9;
+    text-shadow: 0 4px 30px #0008;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.lead {
+    margin: 12px 0 25px;
+    font-size: 1.05rem;
+    color: #d2dbea;
+}
+
+/* BUTTONS */
+
+.primary,
+.secondary {
+    padding: 14px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.primary {
+    border: none;
+    background: linear-gradient(120deg, #e5cd91, #b99550);
+    color: #14233a;
+    box-shadow: 0 8px 30px #c8a45c30;
+}
+
+.secondary {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+}
+
+.primary:hover,
+.secondary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.signature,
+.small-note {
+    margin-top: 24px;
+    color: #9eacc0;
+    font-size: 0.75rem;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 24px;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: #9eacc0;
+}
+
+/* MOUNTAINS */
+
+.mountain {
+    position: absolute;
+    bottom: 0;
+    left: -10%;
+    width: 120%;
+    height: 190px;
+
+    clip-path: polygon(
+        0 100%, 0 75%, 17% 32%,
+        29% 66%, 48% 13%, 66% 67%,
+        83% 25%, 100% 72%, 100% 100%
+    );
+
+    background: linear-gradient(140deg, #1c3b5c, #09172a);
+}
+
+.mountain-back {
+    bottom: 35px;
+    opacity: 0.7;
+    transform: scaleX(-1);
+    background: #203c5a;
+}
+
+.mountain-front {
+    background: linear-gradient(#173452, #081629);
+}
+
+/* CROSS */
+
+.cross {
+    position: absolute;
+    bottom: 125px;
+    left: 23%;
+
+    font-size: 2rem;
+    color: var(--gold-light);
+    text-shadow: 0 0 20px #e6c77b;
+}
+
+/* GIFT */
+
+.gift {
+    position: absolute;
+    bottom: 72px;
+    right: 22%;
+
+    width: 70px;
+    height: 58px;
+
+    background: linear-gradient(135deg, #b48d48, #f1d89a);
+    border-radius: 5px;
+
+    box-shadow: 0 0 35px #e9c87588;
+    z-index: 1;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: -12px;
+    width: 10px;
+    height: 70px;
+    background: #f5e8c5;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 17px;
+
+    width: 34px;
+    height: 14px;
+
+    border: 5px solid #e8d29b;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(20deg);
+}
+
+.gift span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 1.4rem;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 100px 24px;
+}
+
+.content-section h2 {
+    margin: 8px 0 28px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* LETTER */
+
+.letter-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+
+    background: linear-gradient(145deg, #102744dd, #0b1b31ee);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    color: #e8e3d8;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.03rem;
+    line-height: 1.9;
+
+    box-shadow: 0 20px 70px #0003;
+}
+
+.envelope-mark {
+    color: var(--gold);
+    font-size: 2rem;
+}
+
+.letter-card p:first-of-type {
+    color: var(--gold);
+}
+
+.signoff {
+    color: var(--gold);
+}
+
+/* BIBLE VERSE */
+
+.blessing {
+    text-align: center;
+}
+
+.verse-card {
+    max-width: 760px;
+    margin: auto;
+    padding: 45px;
+
+    background: linear-gradient(145deg, #102744dd, #0b1b31ee);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 20px 70px #0003;
+}
+
+.verse-cross {
+    font-size: 2.5rem;
+    color: var(--gold);
+}
+
+blockquote {
+    margin: 22px 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.verse-card > p {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+}
+
+/* GAME CARDS */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.game-card,
+.play-panel {
+    padding: 25px;
+
+    background: linear-gradient(145deg, #102744dd, #0b1b31ee);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 20px 70px #0003;
+}
+
+.game-icon {
+    font-size: 2rem;
+}
+
+.game-card h3,
+.play-panel h3,
+.podcast-card h3,
+.lock-card h3 {
+    margin: 8px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+}
+
+.game-card > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* GAME PANELS */
+
+.play-panel {
+    margin-top: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-heading h3 {
+    margin: 4px 0;
+}
+
+.close-panel {
+    border: none;
+    background: none;
+    color: var(--ivory);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.game-status {
+    color: var(--gold);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* PUZZLE */
+
+.puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    gap: 7px;
+    justify-content: center;
+    margin: 22px auto;
+}
+
+.tile {
+    width: 76px;
+    height: 76px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #17385c;
+    color: #f5e9c9;
+
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tile.selected {
+    outline: 3px solid var(--gold);
+    background: #345477;
+}
+
+.tile.empty {
+    visibility: hidden;
+}
+
+/* GAME REWARDS */
+
+.reward {
+    margin-top: 18px;
+    padding: 18px;
+
+    background: #d8bd7d18;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    color: #f4e7c6;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* SNAKE */
+
+#snakeCanvas {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+
+    margin: 18px auto;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #061323;
+}
+
+.snake-controls {
+    text-align: center;
+}
+
+.snake-controls button {
+    width: 42px;
+    height: 38px;
+    margin: 3px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #17385c;
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* ROBLOX PODCAST */
+
+.podcast-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    padding: 30px;
+
+    background: linear-gradient(145deg, #102744dd, #0b1b31ee);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.mic,
+.record {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #d8bd7d18;
+
+    font-size: 2rem;
+}
+
+/* MUSIC */
+
+.song-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    padding: 30px;
+
+    background: linear-gradient(145deg, #102744dd, #0b1b31ee);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.record {
+    background: repeating-radial-gradient(
+        circle,
+        #111d2e 0 5px,
+        #263c56 6px 8px
+    );
+
+    color: var(--gold);
+}
+
+.song-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding-bottom: 4px;
+
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+}
+
+/* SECRET GIFT */
+
+.final-section {
+    text-align: center;
+}
+
+.lock-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+
+    background: linear-gradient(145deg, #102744dd, #0b1b31ee);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.lock-icon {
+    font-size: 2.5rem;
+}
+
+.final-message {
+    margin-top: 25px;
+    padding: 22px;
+
+    border-top: 1px solid var(--border);
+
+    line-height: 1.8;
+}
+
+.gift-open {
+    font-size: 3rem;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+
+    border-top: 1px solid #ffffff0c;
+
+    color: #8798ad;
+    text-align: center;
+
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    line-height: 2;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 650px) {
+
+    .section {
+        padding: 75px 19px;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .moon {
+        width: 65px;
+        height: 65px;
+        top: 12%;
+        right: 8%;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-card,
+    .verse-card,
+    .play-panel,
+    .lock-card {
+        padding: 22px;
+    }
+
+    .podcast-card,
+    .song-card {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .mic,
+    .record {
+        width: 55px;
+        height: 55px;
+        flex-basis: 55px;
+        font-size: 1.5rem;
+    }
+
+    .gift {
+        right: 13%;
+        transform: scale(0.8);
+    }
+
+    .cross {
+        left: 15%;
+    }
+
+    .brand {
+        font-size: 0.58rem;
+    }
+
+    .music-toggle {
+        padding: 9px 12px;
+    }
+
+    .music-toggle span {
+        font-size: 0.7rem;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
