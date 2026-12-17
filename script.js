@@ -2,31 +2,25 @@
 /* ==========================================
    DIEGO'S BIRTHDAY EXPERIENCE
    Interactive functions and mini games
-   Created by Kevin
+   Created with friendship by Kevin
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ======================================
-    // 1. GENERAL ELEMENTS
-    // ======================================
-
     const $ = (id) => document.getElementById(id);
 
-    const completed = {
+    let completed = {
         puzzle: false,
         snake: false
     };
 
 
     // ======================================
-    // 2. MAGICAL BACKGROUND
+    // 1. MAGICAL BACKGROUND
     // ======================================
 
-    // Add the starry background if it isn't
-    // already included in the HTML.
-
     if (!document.querySelector(".sky")) {
+
         const sky = document.createElement("div");
         sky.className = "sky";
         sky.setAttribute("aria-hidden", "true");
@@ -39,46 +33,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
         sky.append(stars, moon);
         document.body.prepend(sky);
+
     }
 
 
     // ======================================
-    // 3. NAVIGATION
+    // 2. BEGIN BUTTON
     // ======================================
 
     $("beginBtn")?.addEventListener("click", () => {
+
         $("letter").scrollIntoView({
             behavior: "smooth"
         });
+
     });
 
 
     // ======================================
-    // 4. MUSIC BUTTON
+    // 3. MUSIC BUTTON
     // ======================================
 
-    const musicButton = $("musicToggle");
-
-    musicButton?.addEventListener("click", () => {
+    $("musicToggle")?.addEventListener("click", () => {
 
         window.open(
             "https://youtu.be/oWtQvF0WRYM",
             "_blank"
         );
 
-        musicButton.innerHTML =
+        $("musicToggle").innerHTML =
             '♫ <span>Our song is waiting!</span>';
-
-        musicButton.setAttribute(
-            "aria-pressed",
-            "true"
-        );
 
     });
 
 
     // ======================================
-    // 5. GAME NAVIGATION
+    // 4. GAME NAVIGATION
     // ======================================
 
     $("openPuzzle")?.addEventListener("click", () => {
@@ -123,37 +113,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 6. SECRET GIFT UNLOCK SYSTEM
+    // 5. SECRET GIFT
+    // THE GIFT IS ALWAYS AVAILABLE!
     // ======================================
 
     function updateUnlock() {
 
-        const unlocked =
-            completed.puzzle && completed.snake;
+        $("unlockBtn").disabled = false;
 
-        $("unlockBtn").disabled = !unlocked;
-
-        $("lockIcon").textContent =
-            unlocked ? "✨" : "🔒";
+        $("lockIcon").textContent = "✨";
 
         $("lockTitle").textContent =
-            unlocked
-                ? "Your gift is ready!"
-                : "A surprise is waiting";
+            "Your gift is ready!";
 
         $("lockText").textContent =
-            unlocked
-                ? "You unlocked your birthday surprise."
-                : "Complete the puzzle and play one round of Snake.";
+            "No challenges, no requirements. Just a little gift from a friend.";
 
     }
 
 
     $("unlockBtn")?.addEventListener("click", () => {
-
-        if (!completed.puzzle || !completed.snake) {
-            return;
-        }
 
         $("finalMessage").classList.remove("hidden");
 
@@ -168,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 7. CELEBRATION EFFECT
+    // 6. CELEBRATION EFFECT
     // ======================================
 
     function celebrate() {
@@ -189,6 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
             particle.style.top = "-15px";
             particle.style.width = "7px";
             particle.style.height = "11px";
+
             particle.style.background =
                 colors[Math.floor(Math.random() * colors.length)];
 
@@ -226,24 +206,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 8. MAGIC PUZZLE
+    // 7. MAGIC PUZZLE
     // ======================================
 
     let tiles = [];
     let moves = 0;
 
     const puzzleBoard = $("puzzleBoard");
-
-    function isSolved() {
-
-        return tiles.every((value, index) => {
-
-            return value === (index === 8 ? 0 : index + 1);
-
-        });
-
-    }
-
 
     function getAdjacentPositions(position) {
 
@@ -262,10 +231,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    function shufflePuzzle() {
+    function isSolved() {
 
-        // Start from a solved board.
-        // Random legal moves guarantee solvability.
+        return tiles.every((value, index) => {
+
+            return value === (index === 8 ? 0 : index + 1);
+
+        });
+
+    }
+
+
+    function shufflePuzzle() {
 
         tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 
@@ -375,8 +352,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             $("puzzleReward").classList.remove("hidden");
 
-            updateUnlock();
-
             celebrate();
 
         }
@@ -391,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 9. SNAKE ADVENTURE
+    // 8. SNAKE ADVENTURE
     // ======================================
 
     const canvas = $("snakeCanvas");
@@ -410,8 +385,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let snakeTimer = null;
     let snakeEnded = true;
 
-
-    // Create a new star in a free position.
 
     function placeFood() {
 
@@ -432,14 +405,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // Draw the game.
-
     function drawSnake() {
 
         ctx.fillStyle = "#061323";
         ctx.fillRect(0, 0, 360, 360);
-
-        // Grid.
 
         ctx.strokeStyle = "#ffffff0b";
 
@@ -457,8 +426,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // Star.
-
         ctx.fillStyle = "#e2c77f";
         ctx.font = "18px sans-serif";
 
@@ -467,8 +434,6 @@ document.addEventListener("DOMContentLoaded", () => {
             food.x * cell + 2,
             food.y * cell + 16
         );
-
-        // Snake.
 
         snake.forEach((part, index) => {
 
@@ -486,8 +451,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
-    // Reset the game.
 
     function resetSnake() {
 
@@ -514,9 +477,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // End the game.
-    // Both winning and losing give the birthday message.
-
     function endSnake(won = false) {
 
         clearInterval(snakeTimer);
@@ -537,12 +497,8 @@ document.addEventListener("DOMContentLoaded", () => {
         $("snakeStatus").textContent =
             `Final score: ${score}`;
 
-        updateUnlock();
-
     }
 
-
-    // One movement step.
 
     function stepSnake() {
 
@@ -557,8 +513,6 @@ document.addEventListener("DOMContentLoaded", () => {
             head.x === food.x &&
             head.y === food.y;
 
-        // Collision with walls.
-
         if (
             head.x < 0 ||
             head.y < 0 ||
@@ -570,8 +524,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
-        // Collision with the snake itself.
 
         const bodyToCheck = eating
             ? snake
@@ -601,6 +553,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     `Score: ${score}`;
 
                 drawSnake();
+
                 endSnake(true);
 
                 return;
@@ -623,8 +576,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // Start a new round.
-
     function startSnake() {
 
         clearInterval(snakeTimer);
@@ -637,8 +588,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
-    // Direction controls.
 
     function changeDirection(name) {
 
@@ -656,8 +605,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const chosen = directions[name];
 
         if (!chosen) return;
-
-        // Prevent reversing directly.
 
         if (
             chosen.x === -direction.x &&
@@ -689,8 +636,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-    // Keyboard controls for computers.
-
     document.addEventListener("keydown", event => {
 
         const keys = {
@@ -716,7 +661,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 10. INITIALIZE EVERYTHING
+    // 9. INITIALIZE EVERYTHING
     // ======================================
 
     shufflePuzzle();
